@@ -1,0 +1,53 @@
+{
+    "name": "cursor-model-unlocker",
+    "version": "1.0.0",
+    "description": "Unlock all AI models in Cursor editor on macOS by modifying the local configuration database",
+    "main": "index.js",
+    "bin": {
+      "cursor-model-unlocker": "./index.js"
+    },
+    "scripts": {
+      "start": "node index.js",
+      "backup": "node index.js --backup-only",
+      "restore": "node index.js --restore",
+      "list": "node index.js --list",
+      "package": "rm -rf dist && mkdir -p dist && npm pack --pack-destination dist",
+      "release": "npm run package && npm publish --access public",
+      "build:binary": "rm -rf dist && mkdir -p dist && pkg . --targets node18-macos-arm64 --output dist/cursor-model-unlocker-macos-arm64 && pkg . --targets node18-macos-x64 --output dist/cursor-model-unlocker-macos-x64"
+    },
+    "keywords": [
+      "cursor",
+      "ai",
+      "models",
+      "unlock",
+      "macos",
+      "claude",
+      "gpt",
+      "gemini"
+    ],
+    "author": "",
+    "license": "MIT",
+    "devDependencies": {
+      "pkg": "^5.8.1"
+    },
+    "dependencies": {
+      "better-sqlite3": "^11.6.0",
+      "chalk": "^4.1.2",
+      "commander": "^12.1.0",
+      "ora": "^5.4.1"
+    },
+    "pkg": {
+      "assets": [
+        "models.js",
+        "node_modules/better-sqlite3/build/Release/better_sqlite3.node"
+      ]
+    },
+    "engines": {
+      "node": ">=16.0.0"
+    },
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/user/cursor-model-unlocker"
+    }
+  }
+  
